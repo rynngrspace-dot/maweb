@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------
+   Builder Sans Font Face Declarations
+------------------------------------------------------------- */
+@font-face {
+  font-family: "Builder Sans";
+  src: url("/fonts/BuilderSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Builder Sans";
+  src: url("/fonts/BuilderSans-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Builder Sans";
+  src: url("/fonts/BuilderSans-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Builder Sans";
+  src: url("/fonts/BuilderSans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Builder Sans";
+  src: url("/fonts/BuilderSans-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------
+   Theme CSS Variables: Dark (Smooth Gray) & Light (Smooth Minimal)
+   NO BORDERS - Tonal layer elevations and soft shadows
+------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --font-family-builder: "Builder Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Smooth Gray Dark Palette */
+  --bg-primary: #18181c;       /* Smooth deep slate gray */
+  --bg-secondary: #202025;     /* Elevated neutral gray */
+  --bg-tertiary: #27272e;
+  --bg-sidebar: #151518;      /* Smooth sidebar gray */
+  --bg-card: #202026;         /* Smooth borderless card surface */
+  --bg-card-hover: #26262d;   /* Hover elevated card surface */
+  --bg-pill: #26262d;         /* Seamless borderless pill tabs */
+  --bg-pill-active: #12364a;  /* Active sky-blue pill */
+  
+  /* Text */
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  /* Borders - Removed / Transparent */
+  --border-subtle: transparent;
+  --border-strong: transparent;
+  --border-active: transparent;
+  
+  /* Accent: Smooth Sky / Glow */
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-foreground: #082f49;
+  --accent-subtle: #12364a;
+  --accent-glow: #26262d;
+  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #38bdf8 100%);
+  
+  /* Badge */
+  --badge-bg: #26262d;
+  --badge-text: #7dd3fc;
+  --badge-border: transparent;
+
+  /* Status */
+  --status-dot: #10b981;
+  --status-glow: #26262d;
+
+  /* Card Ambient Shadow */
+  --card-shadow: 0 1px 0 #32323b;
+  --card-shadow-hover: 0 2px 8px #151518;
+
+  /* Scrollbar & Selection */
+  --scrollbar-thumb: #32323b;
+  --selection-bg: #38bdf8;
+  --selection-text: #18181c;
+}
+
+[data-theme="light"] {
+  --font-family-builder: "Builder Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Soft warm-neutral light palette */
+  --bg-primary: #f1f0ec;
+  --bg-secondary: #e9e7e1;
+  --bg-tertiary: #dfddd6;
+  --bg-sidebar: #eae8e2;
+  --bg-card: #f8f7f3;
+  --bg-card-hover: #f3f1eb;
+  --bg-pill: #e5e3dc;
+  --bg-pill-active: #f7f5ef;
+
+  /* Text */
+  --text-primary: #27292d;
+  --text-secondary: #555b62;
+  --text-muted: #686e74;
+
+  /* Borders - Removed / Transparent */
+  --border-subtle: transparent;
+  --border-strong: transparent;
+  --border-active: transparent;
+
+  /* Sky-blue accent */
+  --accent: #0369a1;
+  --accent-hover: #075985;
+  --accent-foreground: #ffffff;
+  --accent-subtle: #e0f2fe;
+  --accent-glow: #e0f2fe;
+  --accent-gradient: linear-gradient(135deg, #0369a1 0%, #0369a1 100%);
+
+  /* Badge */
+  --badge-bg: #e0f2fe;
+  --badge-text: #075985;
+  --badge-border: transparent;
+
+  /* Status */
+  --status-dot: #059669;
+  --status-glow: #e0f2fe;
+
+  /* Card Ambient Shadow */
+  --card-shadow: 0 1px 0 #dfddd6;
+  --card-shadow-hover: 0 2px 8px #d8d6cf;
+
+  /* Scrollbar & Selection */
+  --scrollbar-thumb: #d0cec7;
+  --selection-bg: #0369a1;
+  --selection-text: #f8f7f3;
+}
+
+/* -------------------------------------------------------------
+   Global Document Styles
+------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-builder);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family-builder);
+  min-height: 100vh;
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+/* Glassmorphism & Card utilities */
+.bg-canvas {
+  background-color: var(--bg-primary);
+}
+
+.bg-surface {
+  background-color: var(--bg-secondary);
+}
+
+.bg-surface-elevated {
+  background-color: var(--bg-card);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+.text-theme-accent {
+  color: var(--accent);
+}
+
+.accent-glow {
+  box-shadow: 0 0 24px -4px var(--accent-glow);
+}
