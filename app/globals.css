@@ -88,10 +88,6 @@
   --status-dot: #10b981;
   --status-glow: #26262d;
 
-  /* Card Ambient Shadow */
-  --card-shadow: 0 1px 0 #32323b;
-  --card-shadow-hover: 0 2px 8px #151518;
-
   /* Scrollbar & Selection */
   --scrollbar-thumb: #32323b;
   --selection-bg: #38bdf8;
@@ -137,10 +133,6 @@
   /* Status */
   --status-dot: #059669;
   --status-glow: #e0f2fe;
-
-  /* Card Ambient Shadow */
-  --card-shadow: 0 1px 0 #dfddd6;
-  --card-shadow-hover: 0 2px 8px #d8d6cf;
 
   /* Scrollbar & Selection */
   --scrollbar-thumb: #d0cec7;

@@ -34,7 +34,6 @@ export function Card({
       } ${className}`}
       style={{
         backgroundColor: "var(--bg-card)",
-        boxShadow: "var(--card-shadow)",
       }}
     >
       {children}

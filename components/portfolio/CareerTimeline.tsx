@@ -12,12 +12,12 @@ export function CareerTimeline({
   const t = useTranslation();
 
   return (
-    <div className="space-y-6 relative before:absolute before:top-8 sm:before:top-6 before:bottom-0 before:left-[20px] before:w-px before:bg-[var(--bg-pill)]">
+    <div className="space-y-6 relative before:absolute before:top-8 sm:before:top-10 before:bottom-0 before:left-[20px] before:w-px before:bg-[var(--bg-pill)]">
       {entries.map((entry) => (
         <div key={entry.id} className="relative pl-8 sm:pl-10">
           {/* Timeline node dot without harsh border */}
           <div
-            className="absolute left-[20px] sm:left-[20px] top-8 sm:top-6 w-3.5 h-3.5 rounded-full -translate-x-1/2 flex items-center justify-center"
+            className="absolute left-[20px] top-8 sm:top-10 w-3.5 h-3.5 rounded-full -translate-x-1/2 flex items-center justify-center"
             style={{
               backgroundColor: "var(--accent)",
               boxShadow: "0 0 0 4px var(--bg-primary)",

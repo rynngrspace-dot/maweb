@@ -52,7 +52,7 @@ export default function ProjectsPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-sm text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "shadow-xs"
                     : "opacity-70 hover:opacity-100"
@@ -121,7 +121,6 @@ export default function ProjectsPage() {
           className="p-12 text-center rounded-2xl space-y-3"
           style={{
             backgroundColor: "var(--bg-card)",
-            boxShadow: "var(--card-shadow)",
           }}
         >
           <Sparkles className="w-8 h-8 mx-auto opacity-40 text-amber-500" />

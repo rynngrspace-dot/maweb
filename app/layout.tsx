@@ -2,12 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { MobileHeader } from "@/components/layout/MobileHeader";
-import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { LayoutProvider } from "@/context/LayoutContext";
-import { MainContent } from "@/components/layout/MainContent";
-import { GlobalFooter } from "@/components/layout/GlobalFooter";
+import { AppShell } from "@/components/layout/AppShell";
 
 const builderSans = localFont({
   src: [
@@ -73,20 +69,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans selection:bg-sky-500 selection:text-white">
         <ThemeProvider>
         <LayoutProvider>
-          {/* Mobile Navigation Header */}
-          <MobileHeader />
-
-          <div className="flex min-h-screen w-full">
-            {/* Fixed Left Sidebar on Desktop */}
-            <Sidebar />
-
-            {/* Center Content Area */}
-            <MainContent>
-              {children}
-              <GlobalFooter />
-              </MainContent>
-            </div>
-            <MobileBottomNav />
+          <AppShell>{children}</AppShell>
           </LayoutProvider>
         </ThemeProvider>
       </body>
