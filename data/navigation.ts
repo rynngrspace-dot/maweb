@@ -21,31 +21,30 @@ export const NAVIGATION_ITEMS: NavItem[] = [
     href: "/contact",
     icon: "Mail",
   },
+  {
+    name: "Playground",
+    href: "/playground",
+    icon: "FlaskConical",
+  },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: "GitHub",
-    href: "https://github.com",
+    href: "https://github.com/rynngrspace-dot",
     icon: "Github",
     handle: "@riyannugraha",
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/riyannugraha11/",
     icon: "Linkedin",
     handle: "riyan-nugraha",
   },
   {
-    name: "Twitter / X",
-    href: "https://twitter.com",
-    icon: "Twitter",
-    handle: "@riyan",
-  },
-  {
     name: "Email",
-    href: "mailto:riyan@example.com",
+    href: "mailto:riyannugraha0211@gmail.com",
     icon: "Mail",
-    handle: "riyan@example.com",
+    handle: "riyannugraha0211@gmail.com",
   },
 ];

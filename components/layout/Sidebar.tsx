@@ -13,6 +13,7 @@ import {
   FolderGit2,
   Briefcase,
   Cpu,
+  FlaskConical,
   Mail,
   ArrowUpRight,
   Sparkles,
@@ -25,6 +26,7 @@ const ICONS: Record<string, React.ReactNode> = {
   FolderGit2: <FolderGit2 className="w-4 h-4" />,
   Briefcase: <Briefcase className="w-4 h-4" />,
   Cpu: <Cpu className="w-4 h-4" />,
+  FlaskConical: <FlaskConical className="w-4 h-4" />,
   Mail: <Mail className="w-4 h-4" />,
   Github: <GithubIcon className="w-4 h-4" />,
   Linkedin: <LinkedinIcon className="w-4 h-4" />,
@@ -66,22 +68,6 @@ export function Sidebar() {
               )}
             </Link>
 
-            {/* Quick status pill without borders */}
-            {!sidebarCollapsed && (
-              <div
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium"
-                style={{
-                  backgroundColor: "var(--bg-pill)",
-                  color: "var(--text-secondary)",
-                }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full animate-ping"
-                  style={{ backgroundColor: "var(--status-dot)" }}
-                />
-                <span>{t("Available")}</span>
-              </div>
-            )}
           </div>
 
           {!sidebarCollapsed && (

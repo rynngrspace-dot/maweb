@@ -61,14 +61,13 @@ export default function SkillsPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
               {category.skills.map((skill) => (
                 <div
                   key={skill.name}
                   className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl p-4 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   style={{
                     backgroundColor: "var(--bg-card)",
-                    boxShadow: "var(--card-shadow)",
                   }}
                 >
                   <div className="flex h-10 items-center justify-center" aria-hidden="true">

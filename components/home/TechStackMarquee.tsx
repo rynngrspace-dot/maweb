@@ -1,9 +1,17 @@
 import React from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { Cpu, CheckCircle } from "lucide-react";
+import { Cpu } from "lucide-react";
+import { SiLaravel, SiMysql, SiNextdotjs, SiReact, SiTypescript } from "react-icons/si";
 import { useTranslation } from "@/context/LayoutContext";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
+
+const CORE_SKILL_ICONS: Record<string, React.ReactNode> = {
+  React: <SiReact className="h-9 w-9" color="#61DAFB" />,
+  "Next.js": <SiNextdotjs className="h-9 w-9" color="var(--text-primary)" />,
+  Laravel: <SiLaravel className="h-9 w-9" color="#FF2D20" />,
+  TypeScript: <SiTypescript className="h-9 w-9" color="#3178C6" />,
+  MySQL: <SiMysql className="h-9 w-9" color="#4479A1" />,
+};
 
 export function TechStackMarquee() {
   const t = useTranslation();
@@ -39,31 +47,24 @@ export function TechStackMarquee() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {stack.map((item) => (
           <div
             key={item.name}
-            className="p-4 rounded-2xl transition-all duration-200 hover:-translate-y-0.5"
+            className="max-w-md flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl p-4 text-center transition-transform duration-200 hover:-translate-y-0.5"
             style={{
               backgroundColor: "var(--bg-card)",
-              boxShadow: "var(--card-shadow)",
-            }}
+            }}  
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider opacity-60" style={{ color: "var(--text-muted)" }}>
-                {item.categories.map((category) => t(category)).join(" / ")}
-              </span>
-              <CheckCircle
-                className="w-3.5 h-3.5"
-                style={{ color: "var(--accent)" }}
-              />
+            <div className="flex h-10 items-center justify-center" aria-hidden="true">
+              {CORE_SKILL_ICONS[item.name]}
             </div>
-            <div
-              className="text-sm font-bold mt-1 tracking-tight"
+            <span
+              className="text-xs font-semibold"
               style={{ color: "var(--text-primary)" }}
             >
               {item.name}
-            </div>
+            </span>
           </div>
         ))}
       </div>

@@ -1,15 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { Mail, MessageSquare, HelpCircle } from "lucide-react";
+import { ChevronDown, Mail, HelpCircle } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export default function ContactPage() {
   const t = useTranslation();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const faqs = [
     {
       q: "What types of engagements are you open to?",
@@ -55,24 +55,44 @@ export default function ContactPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => (
-            <Card key={idx} padding="md" hoverEffect={false}>
-              <div className="space-y-2">
-                <h4
-                  className="text-sm font-bold tracking-tight"
-                  style={{ color: "var(--text-primary)" }}
+            <div key={faq.q} className="py-2">
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenFaq((current) => (current === idx ? null : idx))
+                  }
+                  className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`faq-answer-${idx}`}
                 >
-                  {t(faq.q)}
-                </h4>
-                <p
-                  className="text-xs sm:text-sm leading-relaxed"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {t(faq.a)}
-                </p>
+                  <span
+                    className="text-sm font-normal tracking-tight"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {t(faq.q)}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                      openFaq === idx ? "rotate-180" : ""
+                    }`}
+                    style={{ color: "var(--text-muted)" }}
+                    aria-hidden="true"
+                  />
+                </button>
+                {openFaq === idx && (
+                  <p
+                    id={`faq-answer-${idx}`}
+                    className="mt-3 text-xs sm:text-sm leading-relaxed"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {t(faq.a)}
+                  </p>
+                )}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </section>

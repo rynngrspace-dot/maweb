@@ -1,4 +1,4 @@
-import { Project, CareerTimelineEntry, SkillCategory, Testimonial } from "@/types";
+import { Project, CareerTimelineEntry, SkillCategory } from "@/types";
 
 export const PERSONAL_INFO = {
   name: "Riyan Nugraha",
@@ -8,7 +8,7 @@ export const PERSONAL_INFO = {
   shortBio: "I focus on writing clear, maintainable code and creating web experiences that are useful, accessible, and easy to navigate.",
   status: "Available for freelance projects",
   statusColor: "#10b981",
-  email: "riyan@example.com",
+  email: "riyannugraha0211@gmail.com",
   phone: "+1 (415) 890-2341",
 };
 
@@ -38,10 +38,10 @@ export const PROJECTS: Project[] = [
   {
     id: "glowtone-ai",
     title: "GlowTone AI",
-    tagline: "Skin tone analysis and skincare recommendations",
-    description: "A skincare app that scans skin tone, classifies the scan with Python, and recommends products based on the results.",
+    tagline: "Skin tone analysis and skincare recommendations with YOLOv5",
+    description: "A skincare app that uses the YOLOv5 model to scan and analyze skin tone, then recommends suitable skincare products based on the results.",
     category: "AI & ML",
-    technologies: ["Next.js", "PostgreSQL", "Tailwind CSS", "Python"],
+    technologies: ["Next.js", "PostgreSQL", "Tailwind CSS", "Python", "YOLOv5"],
     image: "/assets/images/glowtoneai.png",
     liveUrl: "https://spskintone.vercel.app/",
     featured: true,
@@ -133,7 +133,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    category: "Database",
+    category: "Databases",
     description: "Database technologies.",
     skills: [
       { name: "MySQL" },
@@ -153,26 +153,3 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote: "Riyan has a rare dual-strength: world-class design sensibility combined with deep systems-level engineering precision. He turned our complex dashboard into an intuitive work of art.",
-    author: "Elena Rostova",
-    role: "VP of Product",
-    company: "Veloce Technologies",
-    avatar: "/avatars/elena.webp",
-  },
-  {
-    quote: "Working with Riyan was effortlessly smooth. His commitment to web standards, typography precision, and performance optimization brought our product launch ahead of schedule.",
-    author: "Marcus Vance",
-    role: "Founder & CTO",
-    company: "Synapse Labs",
-    avatar: "/avatars/marcus.webp",
-  },
-  {
-    quote: "The design system Riyan built for us is still the foundation of our entire multi-million user platform. Unmatched code quality and thorough documentation.",
-    author: "Sarah Lindqvist",
-    role: "Head of Engineering",
-    company: "Krypton Systems",
-    avatar: "/avatars/sarah.webp",
-  },
-];

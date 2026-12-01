@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Cpu, FolderGit2, Mail } from "lucide-react";
+import { Briefcase, Cpu, FlaskConical, FolderGit2, Mail } from "lucide-react";
 import { NAVIGATION_ITEMS } from "@/data/navigation";
 import { useTranslation } from "@/context/LayoutContext";
 
@@ -11,6 +11,7 @@ const ICONS: Record<string, React.ReactNode> = {
   FolderGit2: <FolderGit2 className="h-5 w-5" />,
   Briefcase: <Briefcase className="h-5 w-5" />,
   Cpu: <Cpu className="h-5 w-5" />,
+  FlaskConical: <FlaskConical className="h-5 w-5" />,
   Mail: <Mail className="h-5 w-5" />,
 };
 

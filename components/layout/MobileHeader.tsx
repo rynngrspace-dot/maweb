@@ -32,12 +32,20 @@ export function MobileHeader() {
 
     const bodyOverflow = document.body.style.overflow;
     const documentOverflow = document.documentElement.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = bodyOverflow;
       document.documentElement.style.overflow = documentOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
 
@@ -99,6 +107,9 @@ export function MobileHeader() {
           className="lg:hidden fixed inset-0 z-40 backdrop-blur-xs animate-in fade-in duration-200"
           style={{ backgroundColor: "var(--bg-primary)" }}
           onClick={() => setIsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Toggle menu")}
         >
           <div
             className="absolute top-[60px] left-0 right-0 max-h-[calc(100dvh-60px)] overflow-y-auto p-5 space-y-6 shadow-2xl"

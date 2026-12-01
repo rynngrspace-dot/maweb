@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { PERSONAL_INFO } from "@/data/portfolioData";
-import { Send, CheckCircle2, Copy, Check, Sparkles, Globe } from "lucide-react";
+import { Send, LoaderCircle, CheckCircle2, Copy, Check, Sparkles, Globe } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export function ContactForm() {
@@ -18,15 +18,46 @@ export function ContactForm() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError("");
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formState.name,
+            email: formState.email,
+            service: formState.service,
+            message: formState.message,
+            _subject: `Portfolio message from ${formState.name}`,
+            _template: "table",
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to send message.");
+      }
+
       setSubmitted(true);
-    }, 600);
+    } catch {
+      setSubmitError(
+        t("Unable to send your message. Please try again or use the direct email.")
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCopyEmail = () => {
@@ -280,13 +311,27 @@ export function ContactForm() {
 
               {/* Submit Button */}
               <div className="pt-2">
+                {submitError && (
+                  <p
+                    className="mb-3 text-xs leading-relaxed"
+                    style={{ color: "#ef4444" }}
+                    role="alert"
+                  >
+                    {submitError}
+                  </p>
+                )}
                 <Button
                   type="submit"
                   size="md"
                   className="w-full"
                   disabled={isSubmitting}
+                  aria-busy={isSubmitting}
                   icon={
-                    isSubmitting ? undefined : <Send className="w-4 h-4" />
+                    isSubmitting ? (
+                      <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Send className="h-4 w-4" />
+                    )
                   }
                 >
                   {isSubmitting ? t("Sending note...") : t("Send Message")}
