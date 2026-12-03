@@ -14,7 +14,7 @@ export function HeroSection() {
   const t = useTranslation();
 
   return (
-    <section className="space-y-8 pt-2 pb-6">
+    <section className="space-y-6 pt-2 pb-6 lg:space-y-7 2xl:space-y-8">
       {/* Top Tag & Status */}
       <div className="flex flex-wrap items-center gap-3">
         <Badge variant="status" size="md">
@@ -25,7 +25,7 @@ export function HeroSection() {
       {/* Main Headline */}
       <div className="space-y-4 max-w-3xl">
         <h1
-          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]"
+          className="text-3xl sm:text-5xl lg:text-5xl 2xl:text-6xl font-extrabold tracking-tight leading-[1.1]"
           style={{ color: "var(--text-primary)" }}
         >
           {t("Engineering fluid interfaces & scalable web systems.")}
@@ -35,11 +35,11 @@ export function HeroSection() {
             width={32}
             height={32}
             unoptimized
-            className="ml-2 inline-block h-8 w-8 align-middle object-contain sm:h-10 sm:w-10 lg:h-12 lg:w-12"
+            className="ml-2 inline-block h-8 w-8 align-middle object-contain sm:h-10 sm:w-10 2xl:h-12 2xl:w-12"
           />
         </h1>
         <p
-          className="text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl font-normal"
+          className="text-base sm:text-lg lg:text-lg 2xl:text-xl leading-relaxed max-w-2xl font-normal"
           style={{ color: "var(--text-secondary)" }}
         >
           {t("Hi, I'm")} <span className="font-semibold" style={{ color: "var(--text-primary)" }}>{PERSONAL_INFO.name}</span>. {t(PERSONAL_INFO.shortBio)}

@@ -41,14 +41,14 @@ export function Sidebar() {
   return (
     <aside
       className={`hidden lg:flex fixed left-0 top-0 bottom-0 flex-col justify-between z-40 select-none overflow-y-auto transition-[width] duration-300 ${
-        sidebarCollapsed ? "w-20" : "w-72"
+        sidebarCollapsed ? "w-20" : "w-64 2xl:w-72"
       }`}
       style={{
         backgroundColor: "var(--bg-sidebar)",
       }}
     >
       {/* Top Profile / Identity Section */}
-      <div className={`${sidebarCollapsed ? "p-3" : "p-6"} pb-2 space-y-6 pt-7`}>
+      <div className={`${sidebarCollapsed ? "p-3" : "p-5 2xl:p-6"} pb-2 space-y-6 pt-7`}>
         <div className="space-y-4">
           {/* Avatar and status */}
           <div className={`flex min-h-10 ${sidebarCollapsed ? "justify-center" : "items-center justify-between"}`}>
@@ -188,7 +188,7 @@ export function Sidebar() {
         </div>
       </div>
 
-      <div className={`${sidebarCollapsed ? "p-3" : "p-6"} pt-3`}>
+      <div className={`${sidebarCollapsed ? "p-3" : "p-5 2xl:p-6"} pt-3`}>
         <div className={`flex ${sidebarCollapsed ? "flex-col items-center gap-3" : "items-center justify-between"}`}>
           <div>
             {!sidebarCollapsed && (

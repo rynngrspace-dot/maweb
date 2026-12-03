@@ -11,10 +11,10 @@ export function MainContent({ children }: { children: React.ReactNode }) {
   return (
     <main
       className={`flex-1 flex justify-center w-full transition-[padding] duration-300 ${
-        sidebarCollapsed ? "lg:pl-20" : "lg:pl-72"
+        sidebarCollapsed ? "lg:pl-20" : "lg:pl-64 2xl:pl-72"
       }`}
     >
-      <div className="w-full max-w-6xl px-3 sm:px-5 lg:px-6 pt-6 sm:pt-8 pb-28 lg:pb-8 space-y-8">
+      <div className="w-full max-w-6xl px-3 sm:px-5 lg:px-5 2xl:px-6 pt-6 sm:pt-8 pb-28 lg:pb-8 space-y-6 2xl:space-y-8">
         <div className="hidden lg:flex items-center">
           <button
             type="button"
@@ -31,7 +31,7 @@ export function MainContent({ children }: { children: React.ReactNode }) {
             )}
           </button>
         </div>
-        <div className="space-y-12">
+        <div className="space-y-10 2xl:space-y-12">
           {children}
         </div>
       </div>

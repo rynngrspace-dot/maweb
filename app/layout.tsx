@@ -4,6 +4,29 @@ import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { LayoutProvider } from "@/context/LayoutContext";
 import { AppShell } from "@/components/layout/AppShell";
+import { PERSONAL_INFO } from "@/data/portfolioData";
+import { SITE_URL } from "@/data/siteConfig";
+import { SOCIAL_LINKS } from "@/data/navigation";
+
+const siteTitle = "Riyan Nugraha | Software Developer in Indonesia";
+const siteDescription =
+  "Riyan Nugraha is a software developer in Indonesia who builds thoughtful web experiences with Next.js, React, Laravel, and TypeScript. Explore selected projects, experience, skills, and contact details.";
+
+const personStructuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PERSONAL_INFO.name,
+  alternateName: "Riyan",
+  url: SITE_URL,
+  jobTitle: "Software Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "ID",
+  },
+  sameAs: SOCIAL_LINKS.filter((link) => link.href.startsWith("https://")).map(
+    (link) => link.href,
+  ),
+}).replace(/</g, "\\u003c");
 
 const builderSans = localFont({
   src: [
@@ -38,20 +61,59 @@ const builderSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Riyan Nugraha — Software Developer",
-  description:
-    "Portfolio of Riyan Nugraha, software developer in Indonesia. Featuring Builder Sans typography, fixed sidebar layout, and multi-theme experience.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: siteTitle,
+    template: "%s | Riyan Nugraha",
+  },
+  description: siteDescription,
   keywords: [
     "Riyan Nugraha",
     "Riyan",
-    "Portfolio",
-    "Builder Sans",
-    "Frontend Architect",
-    "Design Systems",
+    "software developer Indonesia",
+    "web developer Indonesia",
+    "portfolio developer",
     "Next.js",
+    "React",
     "TypeScript",
   ],
-  authors: [{ name: "Riyan Nugraha" }],
+  authors: [{ name: PERSONAL_INFO.name, url: SITE_URL }],
+  creator: PERSONAL_INFO.name,
+  publisher: PERSONAL_INFO.name,
+  applicationName: "Riyan Nugraha Portfolio",
+  icons: {
+    icon: [{ url: "/assets/icons/r.gif", type: "image/gif" }],
+    shortcut: "/assets/icons/r.gif",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: siteTitle,
+    description: siteDescription,
+    siteName: "Riyan Nugraha",
+    locale: "en_ID",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Riyan Nugraha, Software Developer in Indonesia",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/opengraph-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 export default function RootLayout({
@@ -67,6 +129,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: personStructuredData }}
+        />
         <ThemeProvider>
         <LayoutProvider>
           <AppShell>{children}</AppShell>

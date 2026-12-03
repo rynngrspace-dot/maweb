@@ -35,14 +35,14 @@ export function SectionHeader({
           </div>
         )}
         <h1
-          className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight"
+          className="text-2xl sm:text-3xl lg:text-3xl 2xl:text-4xl font-bold tracking-tight"
           style={{ color: "var(--text-primary)" }}
         >
           {title}
         </h1>
         {description && (
           <p
-            className="text-sm sm:text-base leading-relaxed"
+            className="text-sm sm:text-base lg:text-sm 2xl:text-base leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
             {description}
