@@ -112,7 +112,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ??
+      "5SPQlTe3GyIPZsj4yOKLHqto11DE_fVND0hg6edpHpo",
   },
 };
 
