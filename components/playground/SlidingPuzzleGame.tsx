@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { LockKeyhole, Puzzle, Trophy } from "lucide-react";
+import { Puzzle, Trophy } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useTranslation } from "@/context/LayoutContext";
@@ -311,21 +311,8 @@ export function SlidingPuzzleGame() {
               className="mt-1 text-xs leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              {t("Puzzle rankings by completion time and moves are being prepared.")}
+              {t("The Puzzle leaderboard is coming soon.")}
             </p>
-            <div className="mt-3 flex items-start gap-2 text-left">
-              <LockKeyhole
-                className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                style={{ color: "var(--accent)" }}
-                aria-hidden="true"
-              />
-              <p
-                className="text-[11px] leading-relaxed"
-                style={{ color: "var(--text-muted)" }}
-              >
-                {t("Sign in will be required to view this leaderboard.")}
-              </p>
-            </div>
           </section>
         </aside>
       </div>

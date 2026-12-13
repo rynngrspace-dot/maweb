@@ -6,7 +6,7 @@ import { Project } from "@/types";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { ExternalLink, Sparkles, Layers, ImageIcon } from "lucide-react";
+import { ExternalLink, Layers, ImageIcon } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export function ProjectCard({
@@ -31,6 +31,7 @@ export function ProjectCard({
               src={project.image}
               alt={t(project.title)}
               fill
+              priority={project.featured}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover"
             />
@@ -49,7 +50,7 @@ export function ProjectCard({
               {t(project.category)}
             </Badge>
             {project.featured && (
-              <Badge variant="status" size="sm" icon={<Sparkles className="w-3 h-3" />}>
+              <Badge variant="status" size="sm">
                 {t("Featured")}
               </Badge>
             )}

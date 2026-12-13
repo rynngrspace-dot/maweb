@@ -65,7 +65,7 @@ export default function SkillsPage() {
               {category.skills.map((skill) => (
                 <div
                   key={skill.name}
-                  className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl p-4 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                  className="traced-card skill-card flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl p-4 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   style={{
                     backgroundColor: "var(--bg-card)",
                   }}

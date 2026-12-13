@@ -10,6 +10,7 @@ export function MainContent({ children }: { children: React.ReactNode }) {
 
   return (
     <main
+      id="top"
       className={`flex-1 flex justify-center w-full transition-[padding] duration-300 ${
         sidebarCollapsed ? "lg:pl-20" : "lg:pl-64 2xl:pl-72"
       }`}

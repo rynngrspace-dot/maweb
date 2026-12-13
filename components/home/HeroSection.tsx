@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/Button";
 import {
   ArrowRight,
   Mail,
-  Download,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -63,15 +62,6 @@ export function HeroSection() {
           icon={<Mail className="w-4 h-4" />}
         >
           {t("Get In Touch")}
-        </Button>
-        <Button
-          href="/resume.pdf"
-          size="lg"
-          variant="outline"
-          external
-          icon={<Download className="w-4 h-4" />}
-        >
-          {t("Resume")}
         </Button>
       </div>
 

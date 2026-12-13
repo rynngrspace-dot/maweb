@@ -6,7 +6,7 @@ import { CareerTimeline } from "@/components/portfolio/CareerTimeline";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Briefcase, Download, ArrowRight, GraduationCap } from "lucide-react";
+import { Briefcase, ArrowRight, GraduationCap } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export default function ExperiencePage() {
@@ -18,17 +18,6 @@ export default function ExperiencePage() {
         badgeIcon={<Briefcase className="w-3 h-3" />}
         title={t("Experience & Education")}
         description={t("A timeline of my freelance work, internship, and education.")}
-        action={
-          <Button
-            href="/resume.pdf"
-            external
-            variant="outline"
-            size="sm"
-            icon={<Download className="w-3.5 h-3.5" />}
-          >
-            {t("Download CV")}
-          </Button>
-        }
       />
 
       <section className="space-y-5">

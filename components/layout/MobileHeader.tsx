@@ -26,6 +26,8 @@ export function MobileHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const { language, setLanguage } = useLayout();
   const t = useTranslation();
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const dialogRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -35,12 +37,40 @@ export function MobileHeader() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsOpen(false);
+        window.requestAnimationFrame(() => triggerRef.current?.focus());
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((element) => !element.hasAttribute("hidden"));
+
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
+    window.requestAnimationFrame(() => {
+      const first = dialogRef.current?.querySelector<HTMLElement>(
+        'a[href], button:not([disabled])'
+      );
+      first?.focus();
+    });
 
     return () => {
       document.body.style.overflow = bodyOverflow;
@@ -86,6 +116,7 @@ export function MobileHeader() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="p-2 rounded-xl transition-colors cursor-pointer"
@@ -104,12 +135,13 @@ export function MobileHeader() {
       {/* Mobile menu for language and social links */}
       {isOpen && (
         <div
+          ref={dialogRef}
           className="lg:hidden fixed inset-0 z-40 backdrop-blur-xs animate-in fade-in duration-200"
           style={{ backgroundColor: "var(--bg-primary)" }}
           onClick={() => setIsOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label={t("Toggle menu")}
+          aria-label={t("Menu and settings")}
         >
           <div
             className="absolute top-[60px] left-0 right-0 max-h-[calc(100dvh-60px)] overflow-y-auto p-5 space-y-6 shadow-2xl"

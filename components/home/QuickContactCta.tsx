@@ -2,7 +2,7 @@ import React from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Mail, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export function QuickContactCta() {
@@ -15,7 +15,7 @@ export function QuickContactCta() {
         className="relative overflow-hidden text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
       >
         <div className="space-y-2 max-w-xl">
-          <Badge variant="accent" size="sm" icon={<Sparkles className="w-3 h-3" />}>
+          <Badge variant="accent" size="sm">
             {t("Ready to Collaborate?")}
           </Badge>
           <h2

@@ -16,11 +16,9 @@ import {
   FlaskConical,
   Mail,
   ArrowUpRight,
-  Sparkles,
 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/Icons";
 
-// Icon mapping helper
 const ICONS: Record<string, React.ReactNode> = {
   User: <User className="w-4 h-4" />,
   FolderGit2: <FolderGit2 className="w-4 h-4" />,
@@ -47,10 +45,8 @@ export function Sidebar() {
         backgroundColor: "var(--bg-sidebar)",
       }}
     >
-      {/* Top Profile / Identity Section */}
       <div className={`${sidebarCollapsed ? "p-3" : "p-5 2xl:p-6"} pb-2 space-y-6 pt-7`}>
         <div className="space-y-4">
-          {/* Avatar and status */}
           <div className={`flex min-h-10 ${sidebarCollapsed ? "justify-center" : "items-center justify-between"}`}>
             <Link href="/" className="relative group flex items-center gap-2">
               <Image
@@ -80,7 +76,6 @@ export function Sidebar() {
           )}
         </div>
 
-        {/* Navigation Menu Links */}
         <nav className="space-y-1 pt-2">
           {!sidebarCollapsed && (
             <div className="px-3 pb-1.5">
@@ -114,7 +109,6 @@ export function Sidebar() {
                   color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
                 }}
               >
-                {/* Active left indicator bar */}
                 {isActive && (
                   <span
                     className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full"
@@ -130,7 +124,7 @@ export function Sidebar() {
                       color: isActive ? "var(--accent)" : "currentColor",
                     }}
                   >
-                    {ICONS[item.icon] || <Sparkles className="w-4 h-4" />}
+                    {ICONS[item.icon] || <User className="w-4 h-4" />}
                   </span>
                   {!sidebarCollapsed && <span>{t(item.name)}</span>}
                 </div>

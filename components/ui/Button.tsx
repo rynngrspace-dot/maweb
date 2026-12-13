@@ -27,7 +27,7 @@ export function Button({
     lg: "px-6 py-3.5 text-base rounded-2xl gap-2.5",
   }[size];
 
-  const baseClasses = `inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer select-none active:scale-95 disabled:opacity-50 disabled:pointer-events-none ${sizeClasses} ${className}`;
+  const baseClasses = `inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer select-none active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed ${sizeClasses} ${className}`;
 
   let style: React.CSSProperties = {};
 

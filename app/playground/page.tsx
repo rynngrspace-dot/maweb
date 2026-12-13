@@ -17,7 +17,7 @@ export default function PlaygroundPage() {
         title={t("Playground")}
         description={t("A space for experiments, games, and tools I'm building.")}
       />
-      <div className="grid gap-4 grid-cols-2 sm:grid-cols-6">
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <Link
           href="/playground/game"
           className="flex min-h-24 flex-col items-center justify-center gap-3 rounded-2xl p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"

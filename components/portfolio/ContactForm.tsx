@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { PERSONAL_INFO } from "@/data/portfolioData";
-import { Send, LoaderCircle, CheckCircle2, Copy, Check, Sparkles, Globe } from "lucide-react";
+import { Send, LoaderCircle, CheckCircle2, Copy, Check, Globe } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export function ContactForm() {
@@ -20,6 +20,7 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +51,11 @@ export function ContactForm() {
         throw new Error("Unable to send message.");
       }
 
+      const result = await response.json().catch(() => null);
+      if (result && result.success === false) {
+        throw new Error("Unable to send message.");
+      }
+
       setSubmitted(true);
     } catch {
       setSubmitError(
@@ -60,10 +66,15 @@ export function ContactForm() {
     }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    setCopyError("");
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopyError(t("Unable to copy the email address."));
+    }
   };
 
   return (
@@ -119,6 +130,7 @@ export function ContactForm() {
                     color: "var(--text-primary)",
                   }}
                   title={t("Copy email to clipboard")}
+                  aria-label={t("Copy email to clipboard")}
                 >
                   {copied ? (
                     <>
@@ -132,6 +144,15 @@ export function ContactForm() {
                     </>
                   )}
                 </button>
+                {copyError && (
+                  <p
+                    className="text-[11px] leading-relaxed"
+                    style={{ color: "#ef4444" }}
+                    role="alert"
+                  >
+                    {copyError}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -144,7 +165,7 @@ export function ContactForm() {
                 </span>
               </div>
               <div className="flex items-center gap-2.5 text-xs">
-                <Sparkles className="w-4 h-4 shrink-0 text-amber-400" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
                 <span style={{ color: "var(--text-secondary)" }}>
                   {t("Current Availability:")} <strong style={{ color: "var(--text-primary)" }}>{t(PERSONAL_INFO.status)}</strong>
                 </span>
@@ -214,7 +235,7 @@ export function ContactForm() {
                     id="name"
                     required
                     type="text"
-                    placeholder={t("e.g. Maya Lin")}
+                    placeholder={t("Your name")}
                     value={formState.name}
                     onChange={(e) =>
                       setFormState({ ...formState, name: e.target.value })
@@ -240,7 +261,7 @@ export function ContactForm() {
                     id="email"
                     required
                     type="email"
-                    placeholder="maya@company.com"
+                    placeholder="email@example.com"
                     value={formState.email}
                     onChange={(e) =>
                       setFormState({ ...formState, email: e.target.value })

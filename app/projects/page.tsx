@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import { PROJECTS } from "@/data/portfolioData";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Badge } from "@/components/ui/Badge";
-import { FolderGit2, Search, Sparkles } from "lucide-react";
+import { FolderGit2, Search } from "lucide-react";
 import { useTranslation } from "@/context/LayoutContext";
 
 export default function ProjectsPage() {
@@ -70,23 +69,32 @@ export default function ProjectsPage() {
           })}
         </div>
 
-        {/* Quick Search Input without borders */}
-        <div className="relative min-w-[220px]">
-          <Search
-            className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none"
-            style={{ color: "var(--text-muted)" }}
-          />
-          <input
-            type="text"
-            placeholder={t("Search tech or keyword...")}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs border-none focus:outline-none focus:ring-2 transition-all"
-            style={{
-              backgroundColor: "var(--bg-pill)",
-              color: "var(--text-primary)",
-            }}
-          />
+        <div className="min-w-[220px]">
+          <label
+            htmlFor="project-search"
+            className="mb-1.5 block text-xs font-semibold"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {t("Search projects")}
+          </label>
+          <div className="relative">
+            <Search
+              className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none"
+              style={{ color: "var(--text-muted)" }}
+            />
+            <input
+              id="project-search"
+              type="text"
+              placeholder={t("Search tech or keyword...")}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs border-none focus:outline-none focus:ring-2 transition-all"
+              style={{
+                backgroundColor: "var(--bg-pill)",
+                color: "var(--text-primary)",
+              }}
+            />
+          </div>
         </div>
       </div>
 
@@ -123,7 +131,6 @@ export default function ProjectsPage() {
             backgroundColor: "var(--bg-card)",
           }}
         >
-          <Sparkles className="w-8 h-8 mx-auto opacity-40 text-amber-500" />
           <h3 className="text-base font-bold" style={{ color: "var(--text-primary)" }}>
             {t("No projects matched your criteria")}
           </h3>

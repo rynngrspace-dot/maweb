@@ -25,7 +25,7 @@ export function Card({
   return (
     <div
       onClick={onClick}
-      className={`rounded-xl transition-all duration-300 relative overflow-hidden ${
+      className={`traced-card rounded-xl transition-all duration-300 relative overflow-hidden ${
         paddingMap[padding]
       } ${
         hoverEffect

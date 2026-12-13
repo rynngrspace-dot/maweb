@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact — Riyan Nugraha",
+  title: "Contact | Riyan Nugraha",
   description: "Get in touch with Riyan Nugraha for projects, advising, or collaboration.",
 };
 
